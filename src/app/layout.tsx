@@ -8,6 +8,7 @@ import {
   SiteFooter,
   FloatingWhatsApp,
 } from "@/components/Chrome";
+import { BookingDialog } from "./booking-dialog";
 
 const fraunces = Fraunces({
   subsets: ["latin"],
@@ -28,7 +29,16 @@ export const metadata: Metadata = {
     template: "%s — Rashid Dental Clinic",
   },
   description:
-    "Gentle, honest dentistry in Karachi. Dr. Fahad offers root canals, braces, whitening, implants and more at Rashid Dental Clinic.",
+    "Gentle, honest dental care in Karachi by Dr. Fahad. Book an appointment on WhatsApp for root canal, braces, whitening, implants and more.",
+  applicationName: "Rashid Dental Clinic",
+  openGraph: {
+    title: "Rashid Dental Clinic — Karachi | Dr. Fahad",
+    description:
+      "Gentle, honest dental care in Karachi by Dr. Fahad. Book an appointment on WhatsApp.",
+    type: "website",
+    locale: "en_PK",
+    siteName: "Rashid Dental Clinic",
+  },
 };
 
 export const viewport: Viewport = {
@@ -37,16 +47,22 @@ export const viewport: Viewport = {
   themeColor: "#0e5f5c",
 };
 
-export default function RootLayout({ children }: { children: ReactNode }) {
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: ReactNode;
+}>) {
   return (
-    <html lang="en" className={`${fraunces.variable} ${inter.variable}`}>
-      <body>
+    <html lang="en">
+      <body className={`${fraunces.variable} ${inter.variable}`}>
         <DemoBar />
         <SiteHeader />
         <main>{children}</main>
         <SiteFooter />
         <FloatingWhatsApp />
+        <BookingDialog />
       </body>
     </html>
   );
+}
 }
