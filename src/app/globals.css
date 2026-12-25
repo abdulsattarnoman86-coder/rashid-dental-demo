@@ -843,3 +843,8 @@ button:focus-visible {
   .reveal { opacity: 1; transform: none; transition: none; }
   .hero-chip { animation: none; }
 }
+/* Temporary: hide Tier B demo links until /book and /admin exist */
+a[href="/book"],
+a[href="/admin"] {
+  display: none !important;
+}
